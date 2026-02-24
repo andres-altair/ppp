@@ -19,7 +19,6 @@ public class MessageController {
         this.dataSource = dataSource;
     }
 
-    // Endpoint para devolver el mensaje
     @GetMapping("/q")
     public String getMessage() {
         return message;
@@ -28,7 +27,7 @@ public class MessageController {
     @GetMapping("/db-check")
     public String checkDatabase() {
         try (Connection conn = dataSource.getConnection()) {
-            if (conn.isValid(2)) { // timeout 2 segundos
+            if (conn.isValid(2)) { 
                 return "Database connection OK!";
             } else {
                 return "Database connection FAILED!";

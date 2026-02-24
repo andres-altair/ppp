@@ -2,28 +2,51 @@ version: "3.9"
 
 services:
   app:
-    image: miapp
+    image: app
     build: .
     ports:
       - "8080:8080"
+    networks:
+      - app-net  
     secrets:
       - pg_url
       - pg_user
       - pg_password
       - app_message
-    depends_on:
-      - postgres
+    # deploy:
+    #   restart_policy:
+    #     condition: on-failure
+    #     delay: 5s
+    #     max_attempts: 10
+    #     window: 60s
 
   postgres:
     image: postgres:16
-    # environment:
-    #   POSTGRES_USER: tu_usuario
-    #   POSTGRES_PASSWORD: tu_contraseña
-    #   POSTGRES_DB: mydb
+    networks:
+      - app-net  
+    secrets:
+      - pg_user
+      - pg_password
+      - pg_db
+    environment:
+      POSTGRES_USER_FILE: /run/secrets/pg_user
+      POSTGRES_PASSWORD_FILE: /run/secrets/pg_password
+      POSTGRES_DB_FILE: /run/secrets/pg_db
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$(cat /run/secrets/pg_user) -d $$(cat /run/secrets/pg_db)"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+networks:
+  app-net:
+    driver: overlay  
+    attachable: true 
 
 secrets:
   pg_url:
@@ -33,6 +56,8 @@ secrets:
   pg_password:
     external: true
   app_message:
+    external: true
+  pg_db:
     external: true
 
 volumes:

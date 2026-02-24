@@ -1,7 +1,6 @@
 spring:
   application:
     name: ppp
-
   datasource:
     url: ${SPRING_DATASOURCE_URL}
     username: ${SPRING_DATASOURCE_USERNAME}
@@ -13,4 +12,4 @@ spring:
       ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
 
 app:
-  message: ${APP_MESSAGE:Mensaje por defecto}
+  message: ${APP_MESSAGE:#{null}}  
