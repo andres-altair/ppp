@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  app:
+    image: miapp
+    build: .
+    ports:
+      - "8080:8080"
+    secrets:
+      - pg_url
+      - pg_user
+      - pg_password
+      - app_message
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16
+    # environment:
+    #   POSTGRES_USER: tu_usuario
+    #   POSTGRES_PASSWORD: tu_contraseña
+    #   POSTGRES_DB: mydb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+secrets:
+  pg_url:
+    external: true
+  pg_user:
+    external: true
+  pg_password:
+    external: true
+  app_message:
+    external: true
+
+volumes:
+  pgdata:
