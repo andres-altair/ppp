@@ -12,7 +12,7 @@ services:
       - pg_url
       - pg_user
       - pg_password
-      - app_message
+      - jwt_secret
     # deploy:
     #   restart_policy:
     #     condition: on-failure
@@ -34,8 +34,8 @@ services:
       POSTGRES_DB_FILE: /run/secrets/pg_db
       # POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
     ports:
-      - target: 5433
-        published: 5433
+      - target: 5432
+        published: 5435
         protocol: tcp
         mode: ingress
     volumes:
@@ -58,7 +58,7 @@ secrets:
     external: true
   pg_password:
     external: true
-  app_message:
+  jwt_secret:
     external: true
   pg_db:
     external: true
