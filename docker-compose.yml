@@ -32,9 +32,12 @@ services:
       POSTGRES_USER_FILE: /run/secrets/pg_user
       POSTGRES_PASSWORD_FILE: /run/secrets/pg_password
       POSTGRES_DB_FILE: /run/secrets/pg_db
-      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+      # POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
     ports:
-      - "5432:5432"
+      - target: 5433
+        published: 5433
+        protocol: tcp
+        mode: ingress
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
